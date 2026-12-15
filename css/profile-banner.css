@@ -1,0 +1,32 @@
+/* Profiles. The fallback artwork is drawn beneath the same crop as a banner.
+   No external URL, motion, or duplicate sampling of the uploaded image. */
+body[data-mode="chat"] .user-profile-banner-fallback {
+  --alpine-sky:color-mix(in srgb,var(--wall-accent,#78efdb) 44%,var(--wall-well,#081326));
+  background:
+    radial-gradient(circle at 61% 42%, #fff4dc 0 5.4%, transparent 5.8%),
+    radial-gradient(ellipse 42% 76% at 61% 65%, color-mix(in srgb, var(--wall-secondary,#ffbe93) 90%, transparent), transparent),
+    radial-gradient(circle at 48% 14%, #fffb 0 .6px, transparent 1.4px),
+    radial-gradient(circle at 27% 26%, #fff8 0 1px, transparent 1.8px),
+    radial-gradient(circle at 22% 15%, #fffa 0 .7px, transparent 1.5px),
+    radial-gradient(circle at 72% 22%, #fffa 0 .7px, transparent 1.5px),
+    linear-gradient(175deg,var(--wall-panel,#152641), var(--alpine-sky) 43%, var(--wall-secondary,#ffbe93) 82%) !important;
+}
+body[data-mode="chat"] .user-profile-banner-fallback::before,
+body[data-mode="chat"] .user-profile-banner-fallback::after {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  inset:0;
+  clip-path:polygon(0 60%, 11% 38%, 15% 44%, 20% 34%, 29% 67%, 35% 52%, 39% 56%, 42% 46%, 52% 64%, 59% 59%, 65% 67%, 76% 41%, 80% 47%, 91% 31%, 100% 50%, 100% 100%,0 100%);
+  background:linear-gradient(0deg,var(--alpine-sky),var(--wall-well,#081326));
+  opacity:.85;
+}
+body[data-mode="chat"] .user-profile-banner-fallback::after {
+  clip-path:polygon(0 43%, 13% 54%, 19% 68%, 26% 71%, 32% 75%, 40% 80%, 48% 90%, 62% 88%, 82% 70%, 86% 67%, 92% 54%, 100% 63%, 100% 100%,0 100%);
+  background:linear-gradient(180deg,var(--alpine-sky),var(--wall-well,#081326));
+  opacity:1;
+}
+body[data-mode="chat"] .settings-banner-clip[data-has-image="0"] {touch-action:pan-y;cursor:default}
+body[data-mode="chat"] .settings-banner-clip[data-has-image="1"] {cursor:grab}
+body[data-mode="chat"] #settings-banner-controls[hidden], body[data-mode="chat"] #settings-banner-img[hidden],
+body[data-mode="chat"] .user-profile-banner-fallback[hidden] {display:none !important}

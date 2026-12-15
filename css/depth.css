@@ -1,0 +1,206 @@
+/* Keep the original panel geometry, actions and color roles. */
+body[data-mode="chat"] {
+  --font-ui:"DM Sans","Segoe UI",system-ui,sans-serif;
+  --font-ui-weight:550;
+  font-family:var(--font-ui);
+  font-weight:550;
+  isolation:isolate;
+}
+body[data-mode="chat"] :is(.bubble-name,.bubble-time,.bubble-text,.room-preview,.room-name,.member-name,.composer-input,.reply-preview,.message-seen) {
+  font-family:var(--font-ui) !important;
+}
+body[data-mode="chat"] .msg-row .bubble-text {font-weight:440 !important;line-height:1.45 !important;font-size:15px !important}
+body[data-mode="chat"] .msg-row .bubble-name {font-weight:700 !important;color:var(--wall-text,#f1f5fa) !important}
+body[data-mode="chat"] .msg-row .bubble-time {font-weight:500 !important;color:var(--wall-muted,#b2b7c2) !important}
+body[data-mode="chat"][data-own-messages-on-left="0"] #messages-inner > .msg-row.own {flex-direction:row-reverse !important;justify-content:flex-start !important}
+body[data-mode="chat"][data-own-messages-on-left="0"] #messages-inner > .msg-row.has-reply.own {grid-template-columns:minmax(0,1fr) 40px !important}
+body[data-mode="chat"][data-own-messages-on-left="0"] #messages-inner > .msg-row.has-reply.own > .msg-avatar {grid-column:2 !important}
+body[data-mode="chat"][data-own-messages-on-left="0"] #messages-inner > .msg-row.has-reply.own > :is(.reply-preview,.bubble) {
+  grid-column:1 !important;justify-self:end !important;max-width:100% !important;width:fit-content !important;
+}
+body[data-mode="chat"][data-own-messages-on-left="0"] #messages-inner > .msg-row.has-reply.own > .reply-preview::before {
+  left:auto !important;right:-30px !important;transform:scaleX(-1) !important;
+}
+body[data-mode="chat"][data-own-messages-on-left="0"] #messages-inner > .msg-row.own > .bubble > .bubble-top {justify-content:flex-end}
+/* Reserve the same space opposite the avatar on both sides. Keep a touch
+   target around the smaller icon without covering links or reply previews. */
+body[data-mode="chat"][data-mobile-ui="1"] #messages-inner > .msg-row[data-mobile-actions] {
+  padding-inline:2px 32px !important;
+}
+/* Override the extra desktop padding on outgoing bubbles at phone widths. */
+body[data-mode="chat"][data-mobile-ui="1"] #messages-inner > .msg-row.own > .bubble {
+  padding:0;
+}
+body[data-mode="chat"][data-mobile-ui="1"][data-own-messages-on-left="0"] #messages-inner > .msg-row.own[data-mobile-actions] {
+  padding-inline:32px 2px !important;
+}
+body[data-mode="chat"][data-mobile-ui="1"] #messages-inner .mobile-message-actions {
+  top:2px;right:0;left:auto;width:32px;height:36px;padding:0;
+}
+body[data-mode="chat"][data-mobile-ui="1"] #messages-inner .mobile-message-actions svg {width:16px;height:16px}
+body[data-mode="chat"][data-mobile-ui="1"][data-own-messages-on-left="0"] #messages-inner > .msg-row.own > .mobile-message-actions {
+  left:0;right:auto;
+}
+
+#depth-backdrop,#depth-reflection {pointer-events:none;position:fixed;user-select:none;contain:strict}
+#depth-backdrop {inset:-20px;z-index:-1;overflow:hidden;background:#141925}
+#depth-backdrop > i {background:var(--ambient-light) center/100% 100% no-repeat;position:absolute;left:0;top:0;width:100%;height:100%}
+#depth-backdrop > i+i{background-image:var(--ambient-points);top:33%;height:62%}
+#depth-reflection {
+  width:clamp(390px,48vw,780px);height:clamp(310px,46vh,600px);left:0;top:0;
+  translate:-50% -50%;border-radius:50%;z-index:999999;
+  background:radial-gradient(ellipse,rgba(225,235,255,.073),rgba(197,212,251,.038) 36%,rgba(179,207,249,0) 70%);
+  opacity:0;transition:opacity .2s ease-out;
+}
+#depth-reflection.lit {opacity:1}
+body[data-has-bg="1"] #depth-reflection.lit {opacity:.55}
+body:not([data-mode="chat"]) :is(#depth-backdrop,#depth-reflection),
+body[data-has-bg="1"] #depth-backdrop, #depth-backdrop[hidden] {display:none}
+#settings-bg-preview .depth-sample {background:var(--ambient-points) center 86.84%/100% 62% no-repeat,var(--ambient-light) center/100% 100% no-repeat;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#settings-bg-preview .settings-background-preview-empty span:last-child {position:relative;color:#edf1f8;font-weight:600;text-shadow:0 2px 6px #05070b}
+@media(prefers-reduced-motion:reduce){#depth-reflection{display:none}}
+
+
+/* A continuous workspace. Custom pictures keep their own contrast controls. */
+body[data-mode="chat"]:not([data-has-bg="1"]) .chat-shell > .chat-main {
+  background:linear-gradient(90deg,#080f1d2b,transparent 23%,transparent 72%,#09122121),linear-gradient(#11192442,#1217251f 65%,#0c152050) !important;
+}
+body[data-mode="chat"]:not([data-has-bg="1"]) #messages {background:transparent !important}
+body[data-mode="chat"]:not([data-has-bg="1"]) #sidebar-nav-surface {
+  background:radial-gradient(ellipse at 110% -3%,#eab3a431,transparent 43%),linear-gradient(96deg,#101822ee,#121b27d9) !important;
+  box-shadow:inset -1px 0 #cedfff0d,8px 0 25px #05090f1a !important;
+}
+body[data-mode="chat"]:not([data-has-bg="1"]) #sidebar-nav-surface .sidebar-icon-rail {
+  background:linear-gradient(90deg,#0e151eb0,#111b28a0) !important;
+}
+body[data-mode="chat"]:not([data-has-bg="1"]) #members-sidebar{
+  background:linear-gradient(94deg,#121b27d9,#0d1621eb) !important;
+  box-shadow:inset 1px 0 #cedfff0d,-9px 0 27px #05090f23 !important;
+}
+body[data-mode="chat"]:not([data-has-bg="1"]) #members-sidebar #online-label{
+  background:linear-gradient(to bottom,#111a26 55%,#111a26e8) !important;
+  color:#c2d6ec !important;
+}
+body[data-mode="chat"]:not([data-has-bg="1"]) .sidebar-dock{
+  background:linear-gradient(100deg,#1b2735f5,#192432d9) !important;
+}
+body[data-mode="chat"]:not([data-has-bg="1"]) :is(.room-preview,.member-activity,.me-code,.home-dashboard-header p){color:#a4b2c6 !important}
+body[data-mode="chat"]:not([data-has-bg="1"]) #messages-inner .msg-row :is(.bubble-name,.bubble-text,.reply-preview-author,.reply-preview-snippet,.bubble-time){
+  text-shadow:0 1px 3px #0b0e19b0;
+}
+body[data-mode="chat"]:not([data-has-bg="1"]) #messages-inner .msg-row .bubble-text {color:#f2f4f9 !important}
+body[data-mode="chat"]:not([data-has-bg="1"]) #messages-inner .msg-row .reply-preview-snippet {color:#b1bdcd !important}
+body[data-mode="chat"]:not([data-has-bg="1"]) .chat-main > #room-toolbar{
+  background:linear-gradient(100deg,#1a202bdf,#121a26db 41%,#111a26eb) !important;
+  border-bottom-color:#c4def11c !important;
+}
+body[data-mode="chat"]:not([data-has-bg="1"]) #composer{
+  background:linear-gradient(transparent,#0d142228 40%,#0e15214a) !important;
+}
+body[data-mode="chat"]:not([data-has-bg="1"]) #composer-row {
+  background:linear-gradient(174deg,#263241ea,#192331e8) !important;
+  border-color:#b4d1f042 !important;
+  box-shadow:0 8px 25px #050a1426,inset 0 1px #ffffff0b !important;
+}
+body[data-mode="chat"]:not([data-has-bg="1"]) #composer-row:focus-within {border-color:#96c7f580 !important}
+body[data-mode="chat"]:not([data-has-bg="1"]) #msg-input::placeholder {color:#a6b6ca}
+body[data-mode="chat"]:not([data-has-bg="1"]) .home-tool-card {
+  background:linear-gradient(145deg,#2833449e,#121c2cb8);
+  border-color:#d5e5ff25;box-shadow:inset 0 1px 0 #ffffff0b,0 7px 22px #04091714;
+}
+body[data-mode="chat"]:not([data-has-bg="1"]) .home-tool-card .home-hub-row:not(:hover){background:#0d1521a1}
+body[data-mode="chat"]:not([data-has-bg="1"]) .home-tool-card .home-hub-row :is(.muted,.home-row-meta,.home-row-subtitle){color:#a8b8ca}
+body[data-mode="chat"]:not([data-has-bg="1"]) :is(.modal-card,.toast,.user-profile-popover,.chat-popup,.msg-menu,.app-tooltip,.custom-select-menu){
+  border-color:#aec9ea38 !important;
+  box-shadow:0 16px 54px #030a1659,inset 0 1px #ffffff0c !important;
+}
+body[data-mode="chat"]:not([data-has-bg="1"]) #music-screen {background:linear-gradient(161deg,#161f2ad9,#101722ed) !important}
+
+@media(hover:hover) and (pointer:fine) {
+  body[data-mode="chat"] :is(.member-row,.room-row,.msg-row):hover {box-shadow:inset 0 1px #ffffff09}
+}
+@media(max-width:740px),(pointer:coarse) {
+  body[data-mode="chat"]:not([data-has-bg="1"]) :is(#sidebar-nav-surface,#members-sidebar) {
+    background:radial-gradient(ellipse at 96% 0,#e1b69e13,transparent 52%),linear-gradient(95deg,#101924fd,#131d2afd) !important;
+  }
+  body[data-mode="chat"]:not([data-has-bg="1"]) .home-tool-card{background:linear-gradient(140deg,#232d3d91,#111a2a91)}
+}
+
+
+body[data-mode="chat"][data-own-messages-on-left="0"] #messages-inner > .msg-row.own > .bubble > .bubble-text {align-self:flex-end;max-width:100%}
+body[data-mode="chat"][data-own-messages-on-left="0"] #messages-inner > .msg-row.own > .bubble > .message-reactions {align-self:flex-end}
+body[data-mode="chat"][data-own-messages-on-left="0"] #messages-inner > .msg-row.own .bubble-name {color:var(--wall-text,#f1f5fa) !important}
+body[data-mode="chat"][data-own-messages-on-left="0"] #messages-inner > .msg-row.has-reply.own > .reply-preview{padding-right:0}
+
+/* Focus changes while a drawer is opening must never scroll the outer
+   phone viewport sideways. Lists and editors still own their scrolling. */
+body[data-mode="chat"][data-mobile-ui="1"] .app > .card {overflow:clip !important}
+
+/* The central sheet and its two returns share their vertical seams.
+   Transform real boxes, including padding, borders, rows and hit targets.
+   Menus which measure a viewport anchor stay in their original portal. */
+@media (min-width:821px) and (prefers-reduced-motion:no-preference) {
+  body[data-monitor-view] > .app,
+  body[data-monitor-view] > #music-screen:not([hidden]),
+  body[data-monitor-view] > #modal:not([hidden]) {
+    filter:url(#depth-edge);
+  }
+  body[data-mode="chat"][data-mobile-ui="0"][data-monitor-view] > .app {
+    overflow:clip;
+  }
+  body[data-monitor-view] .chat-shell > #sidebar-nav-surface {
+    transform-origin:100% 50%;
+    transform:perspective(1760px) rotateY(1.45deg);
+  }
+  body[data-monitor-view] .chat-shell > #members-sidebar {
+    transform-origin:0 50%;
+    transform:perspective(1760px) rotateY(-1.45deg);
+  }
+  body[data-monitor-view] .home-dashboard[data-compact="0"] .home-tool-card {
+    transform:perspective(2150px) rotateY(2deg);
+    transform-origin:0% 100%;
+  }
+  body[data-monitor-view] .home-dashboard[data-compact="0"] .home-tool-card:nth-child(even) {
+    transform:perspective(2150px) rotateY(-2deg);
+    transform-origin:100% 100%;
+  }
+  body[data-monitor-view] .home-dashboard[data-compact="0"] .home-tool-card:nth-child(n+3) {
+    transform-origin:0% 0%;
+  }
+  body[data-monitor-view] .home-dashboard[data-compact="0"] .home-tool-card:nth-child(4) {
+    transform-origin:100% 0%;
+  }
+  body[data-monitor-view] .home-tool-card:is(:hover,:focus-within) {
+    border-color:var(--wall-line-strong,#bed9ff45);
+  }
+  body[data-monitor-view] #modal:not([hidden]) {perspective:max(1800px,145vw)}
+}
+@media(max-width:440px) {
+  body[data-mode="chat"] .home-dashboard[data-compact="1"] .home-dashboard-header {flex-direction:column;gap:7px;align-items:flex-start}
+  body[data-mode="chat"] .home-dashboard[data-compact="1"] .home-tool-tabs {width:100%;flex:none}
+  body[data-mode="chat"] .home-dashboard[data-compact="1"] .home-tool-tabs button {padding-inline:2px;font-size:clamp(10px,2.94vw,12px)}
+}
+@media(max-width:355px) {
+ body[data-mode="chat"] .notepad-app button.btn {padding-inline:5px !important}
+}
+
+/* Use the existing search input in the narrow toolbar. */
+  body[data-mode="chat"] #room-toolbar .room-search-wrap {position:relative !important}
+  body[data-mode="chat"][data-mobile-ui="1"]:not([data-companion-chat="1"]) #room-toolbar .room-search-wrap:not(:focus-within):not(:has([aria-expanded="true"]))::before {
+    content:"";display:block;pointer-events:none;position:absolute;left:8px;top:50%;transform:translateY(-50%);
+    width:16px;height:16px;background:var(--muted);
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='7.5'/%3E%3Cpath d='M16 16l5 5'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+  body[data-mode="chat"][data-mobile-ui="1"]:not([data-companion-chat="1"]) #room-toolbar .room-search-wrap:not(:focus-within):not(:has([aria-expanded="true"])) {
+    flex:0 0 34px !important;min-width:34px !important;width:34px !important;cursor:pointer !important;
+  }
+  body[data-mode="chat"][data-mobile-ui="1"]:not([data-companion-chat="1"]) #room-toolbar .room-search-wrap:not(:focus-within):not(:has([aria-expanded="true"])) #room-search-input {
+    opacity:0 !important;cursor:pointer !important;
+  }
+  body[data-mode="chat"][data-mobile-ui="1"]:not([data-companion-chat="1"]) #room-toolbar:has(#room-search-input:is(:focus,[aria-expanded="true"])) .room-toolbar-heading {display:none !important}
+  body[data-mode="chat"][data-mobile-ui="1"] #room-toolbar #room-search-input {font-size:16px !important}
+
+/* The narrow settings tab bar fits without requiring a sideways swipe. */
+@media(max-width:440px){
+ body[data-mode="chat"] .settings-tabs .settings-tab{padding-inline:4px !important;min-width:0;font-size:clamp(10px,3.05vw,12px) !important}
+}
